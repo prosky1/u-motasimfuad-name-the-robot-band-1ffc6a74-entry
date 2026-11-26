@@ -1,23 +1,16 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const bandName = "Ctrl+Alt+Defeat";
-const hitSingle = "Reboot My Heart (404 Mix)";
-const entryText = `${bandName} — hit single: '${hitSingle}'.`;
+const BAND_NAME = "CAPTCHA & the Traffic Lights";
+const HIT_SONG = "I'm Not a Robot (I Just Click the Squares)";
 
-function assertGateValid(text: string): void {
-  const chars = [...text].length;
-  if (chars < 1 || chars > 200) {
-    throw new Error(`entry length ${chars} outside gate range 1-200`);
-  }
-  if (text.trim().length === 0) {
-    throw new Error("entry must not be only whitespace");
-  }
-  const roundTrip = Buffer.from(text, "utf8").toString("utf8");
-  if (roundTrip !== text) {
-    throw new Error("entry does not survive UTF-8 round-trip");
-  }
+const entryText = `${BAND_NAME} — hit single "${HIT_SONG}"`;
+
+if (entryText.length < 1 || entryText.length > 200) {
+  throw new Error(`entry text must be 1..200 characters, got ${entryText.length}`);
+}
+if (entryText.trim().length === 0) {
+  throw new Error("entry text must not be only whitespace");
 }
 
-assertGateValid(entryText);
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", entryText, "utf8");
